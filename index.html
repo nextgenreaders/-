@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Laura Manuscript Consultant</title>
+
+<style>
+
+html{scroll-behavior:smooth;}
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:"Times New Roman", Georgia, serif;
+background:linear-gradient(to bottom,#ffffff,#f8f5ef);
+color:#143a5f;
+line-height:1.7;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:0 20px;
+}
+
+section{
+padding:120px 0;
+}
+
+a{text-decoration:none;color:inherit}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(7,20,40,.9);
+backdrop-filter:blur(8px);
+z-index:1000;
+}
+
+.nav-container{
+max-width:1100px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 20px;
+}
+
+.nav-logo{color:#fff;font-weight:700}
+
+.nav-links a{
+color:#fff;
+margin-left:25px;
+transition:.3s;
+}
+
+.nav-links a:hover{color:#9dc3e6}
+
+/* HERO */
+
+header{
+position:relative;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+overflow:hidden;
+}
+
+header video{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(rgba(6,18,34,.55),rgba(6,18,34,.4));
+z-index:-1;
+}
+
+.hero-inner{color:#fff;max-width:900px}
+
+.logo{width:120px;margin-bottom:20px}
+
+.hero-title{
+font-size:2.8rem;
+font-weight:700;
+}
+
+.hero-sub{
+margin:20px 0 30px;
+font-size:1.15rem;
+}
+
+.cta{
+background:#3B6EA5;
+color:#fff;
+padding:14px 30px;
+border-radius:6px;
+font-weight:600;
+display:inline-block;
+transition:.3s;
+}
+
+.cta:hover{
+background:#2E5A8A;
+transform:translateY(-3px);
+}
+
+/* HEADINGS */
+
+h2{
+font-size:2rem;
+margin-bottom:20px;
+}
+
+h2::after{
+content:"";
+width:60px;
+height:3px;
+background:#3B6EA5;
+display:block;
+margin-top:10px;
+}
+
+/* CARDS */
+
+.grid{
+display:grid;
+gap:25px;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+}
+
+.card{
+background:#fff;
+padding:30px;
+border-radius:10px;
+box-shadow:0 12px 35px rgba(0,0,0,.05);
+transition:.35s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 18px 40px rgba(0,0,0,.12);
+}
+
+/* STATS */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+text-align:center;
+}
+
+.stat{
+background:#fff;
+padding:30px;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.stat-number{
+font-size:2rem;
+font-weight:700;
+color:#3B6EA5;
+}
+
+/* PORTFOLIO */
+
+.portfolio-slider{
+display:flex;
+gap:25px;
+overflow:hidden;
+}
+
+.portfolio-item{
+min-width:240px;
+text-align:center;
+transition:.4s;
+}
+
+.portfolio-item img,
+.portfolio-item video{
+width:100%;
+height:320px;
+object-fit:cover;
+border-radius:8px;
+transition:.4s;
+}
+
+.portfolio-item:hover img,
+.portfolio-item:hover video{
+transform:scale(1.05);
+}
+
+.book-title{
+margin-top:10px;
+font-weight:600;
+}
+
+/* TESTIMONIALS */
+
+.test-card{
+background:#fff;
+padding:25px;
+border-radius:10px;
+margin-top:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.05);
+}
+
+.test-author{
+margin-top:10px;
+font-weight:700;
+color:#3B6EA5;
+}
+
+/* CONTACT */
+
+input,textarea{
+width:100%;
+padding:14px;
+margin-bottom:15px;
+border-radius:6px;
+border:1px solid #dcdcdc;
+}
+
+button{
+background:#3B6EA5;
+color:#fff;
+padding:14px 26px;
+border:none;
+border-radius:6px;
+font-weight:600;
+cursor:pointer;
+}
+
+button:hover{background:#2E5A8A}
+
+/* FOOTER */
+
+footer{
+background:#071428;
+color:#fff;
+padding:25px;
+text-align:center;
+}
+
+/* REVEAL */
+
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="nav-container">
+
+<div class="nav-logo">Laura Editing</div>
+
+<div class="nav-links">
+<a href="#about">About</a>
+<a href="#journey">Journey</a>
+<a href="#services">Services</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#communities">Communities</a>
+<a href="#contact">Contact</a>
+</div>
+
+</div>
+</nav>
+
+<header>
+
+<video autoplay muted loop playsinline>
+<source src="7.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="hero-inner">
+
+<img src="6.jpg" class="logo">
+
+<div class="hero-title">
+Transform Your Manuscript Into a Masterpiece
+</div>
+
+<p class="hero-sub">
+Professional Editing • Proofreading • Formatting • Ghostwriting • Publishing
+</p>
+
+<a href="#contact" class="cta">Start Your Book Journey</a>
+
+</div>
+</header>
+
+<!-- ABOUT -->
+
+<section id="about" class="reveal">
+<div class="container">
+
+<h2>About Me</h2>
+
+<div class="card">
+
+<p><strong>Hello! I’m Laura, a professional manuscript consultant and editor.</strong> I help authors transform drafts into polished books ready for publication.</p>
+
+<p style="margin-top:16px;">
+I specialize in editing, proofreading, formatting, ghostwriting, and guiding authors through publishing preparation.
+</p>
+
+<p style="margin-top:16px;">
+My work focuses on strengthening story structure, improving clarity, and ensuring your voice remains authentic throughout the editing process.
+</p>
+
+<p style="margin-top:16px;">
+Beyond editing, I help authors connect their books with readers through book communities and promotional strategies.
+</p>
+
+</div>
+
+</div>
+</section>
+
+<!-- AUTHOR STATS -->
+
+<section class="reveal">
+<div class="container">
+
+<h2>Author Success</h2>
+
+<div class="stats">
+
+<div class="stat">
+<div class="stat-number">80+</div>
+Books Edited
+</div>
+
+<div class="stat">
+<div class="stat-number">25+</div>
+Authors Supported
+</div>
+
+<div class="stat">
+<div class="stat-number">3+</div>
+Years Experience
+</div>
+
+<div class="stat">
+<div class="stat-number">80K+</div>
+Readers Reached
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services" class="reveal">
+<div class="container">
+
+<h2>Editing Services</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Developmental Editing</h3>
+<p>Deep story analysis to improve structure and pacing.</p>
+</div>
+
+<div class="card">
+<h3>Line Editing</h3>
+<p>Sentence-level editing for clarity and style.</p>
+</div>
+
+<div class="card">
+<h3>Proofreading</h3>
+<p>Final polish to remove grammar and spelling errors.</p>
+</div>
+
+<div class="card">
+<h3>Ghostwriting</h3>
+<p>Professional writing support to turn ideas into books.</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+
+<section id="portfolio" class="reveal">
+<div class="container">
+
+<h2>Books I've Helped Bring to Life</h2>
+
+<div class="portfolio-slider" id="slider">
+
+<div class="portfolio-item">
+<img src="1.jpg">
+<div class="book-title">Originals</div>
+</div>
+
+<div class="portfolio-item">
+<img src="3.jpg">
+<div class="book-title">Heartless</div>
+</div>
+
+<div class="portfolio-item">
+<img src="5.jpg">
+<div class="book-title">Queen Rising</div>
+</div>
+
+<div class="portfolio-item">
+<img src="4.jpg">
+<div class="book-title">Blood Written in Moonlight</div>
+</div>
+
+<div class="portfolio-item">
+<img src="8.jpg">
+<div class="book-title">The Vanishing Hour</div>
+</div>
+
+<div class="portfolio-item">
+<img src="9.png">
+<div class="book-title">Featured Book</div>
+</div>
+
+<div class="portfolio-item">
+<video controls>
+<source src="1.mp4" type="video/mp4">
+</video>
+<div class="book-title">Book Trailer</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- COMMUNITIES -->
+
+<section id="communities" class="reveal">
+<div class="container">
+
+<h2>Reader Communities</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Silent Book Club</h3>
+<p>Global reading community connecting readers and books.</p>
+<a href="https://silentbook.club/" class="cta" target="_blank">Visit</a>
+</div>
+
+<div class="card">
+<h3>Goodreads</h3>
+<p>Major reader discovery platform for authors.</p>
+<a href="https://www.goodreads.com/" class="cta" target="_blank">Visit</a>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="reveal">
+<div class="container">
+
+<h2>What Authors Say</h2>
+
+<div class="test-card">
+Laura is patient, rigorous, and deeply intelligent about story.
+<div class="test-author">Adam Grant</div>
+</div>
+
+<div class="test-card">
+Laura preserved my voice while improving clarity and flow.
+<div class="test-author">Ariana Brown</div>
+</div>
+
+<div class="test-card">
+Laura completely transformed my manuscript.
+<div class="test-author">Piper Cyruz</div>
+</div>
+
+<div class="test-card">
+Laura respected my voice while elevating every chapter.
+<div class="test-author">Laura Brown</div>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="reveal">
+<div class="container">
+
+<h2>Contact Me</h2>
+
+<form
+  action="https://formspree.io/f/xqeyzqbk"
+  method="POST"
+>
+  <label>
+    Your email:
+    <input type="email" name="email">
+  </label>
+  <label>
+    Your message:
+    <textarea name="message"></textarea>
+  </label>
+  <!-- your other form fields go here -->
+  <button type="submit">Send</button>
+</form>
+
+<div style="margin-top:30px;text-align:center">
+
+<p style="margin-bottom:10px;font-weight:600">
+Follow our reader community on TikTok
+</p>
+
+<a href="https://www.tiktok.com/@nextgenreaders2" target="_blank" class="cta">
+Follow @nextgenreaders2
+</a>
+
+</div>
+
+</div>
+</section>
+
+<footer>
+© 2025 Laura Manuscript Consultant All rights reserved
+</footer>
+
+<script>
+
+const reveals=document.querySelectorAll('.reveal');
+
+window.addEventListener('scroll',()=>{
+reveals.forEach(el=>{
+if(el.getBoundingClientRect().top<window.innerHeight-100){
+el.classList.add('active');
+}
+});
+});
+
+/* AUTO SCROLL PORTFOLIO */
+
+const slider=document.getElementById("slider");
+
+setInterval(()=>{
+slider.scrollLeft+=250;
+if(slider.scrollLeft>=slider.scrollWidth-slider.clientWidth){
+slider.scrollLeft=0;
+}
+},3000);
+
+</script>
+
+</body>
+</html>
